@@ -1,0 +1,22 @@
+resources:
+  jobs:
+    Youtube_earthquake_End_to_End_JOB:
+      name: Youtube_earthquake_End-to-End_JOB
+      tasks:
+        - task_key: Ingestion_to_Bronze
+          notebook_task:
+            notebook_path: ../src/Notebooks/Ingestion_bronze.ipynb
+            base_parameters:
+              catalog_name: ${var.catalog}
+            source: WORKSPACE
+        - task_key: Bronze_Silver_EarthQuake
+          depends_on:
+            - task_key: Ingestion_to_Bronze
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.Bronze_to_Silver_earthquake.id}
+      queue:
+        enabled: true
+      parameters:
+        - name: catalog_name
+          default: ${var.catalog}
+      performance_target: PERFORMANCE_OPTIMIZED
