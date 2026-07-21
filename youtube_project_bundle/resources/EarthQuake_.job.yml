@@ -8,7 +8,7 @@ resources:
             notebook_path: ../src/Notebooks/Ingestion_bronze.ipynb
             base_parameters:
               catalog_name: ${var.catalog}
-            source: WORKSPACE
+            source: WORKSPACE 
         - task_key: Bronze_Silver_EarthQuake
           depends_on:
             - task_key: Ingestion_to_Bronze
